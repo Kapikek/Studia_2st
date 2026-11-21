@@ -1,0 +1,20 @@
+Title: kpirue lab1 dc operating point and sweep
+Date: Sat Nov 21 11:13:57  2026
+Plotname: Operating Point
+Flags: real
+No. Variables: 11
+No. Points: 1
+Variables:
+	0	v(1)	voltage
+	1	v(2)	voltage
+	2	v(3)	voltage
+	3	v(p1)	voltage
+	4	v(p2)	voltage
+	5	v(p3)	voltage
+	6	v(p4)	voltage
+	7	i(vs1)	current
+	8	i(vs2)	current
+	9	i(vs3)	current
+	10	i(vs4)	current
+Binary:
+6È[‡wü @Ø oÞñ@GŒ[æ?6È[‡wü @Ø oÞñ@Ø oÞñ@GŒ[æ?ü©ñÒMbP?3ŽÄAbRE?Œ‹=Èrä6?Œ‹=Èrä6?

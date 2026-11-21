@@ -1,0 +1,10 @@
+{
+  "Jacobi": {
+    "iteracje": 52,
+    "residuum": 4.791731247899556e-10
+  },
+  "Gauss-Seidel": {
+    "iteracje": 26,
+    "residuum": 4.791731247899556e-10
+  }
+}

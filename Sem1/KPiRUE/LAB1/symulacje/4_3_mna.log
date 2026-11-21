@@ -1,0 +1,14 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: kpirue lab1 mna controlled source
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 1
+binary raw file "4_3_op.raw"
+ngspice-42 done
+Note: can't find the initialization file spinit.
+Using SPARSE 1.3 as Direct Linear Solver

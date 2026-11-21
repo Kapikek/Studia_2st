@@ -1,0 +1,7 @@
+! ----- names for bodies -----
+$ Powietrze = 1
+$ Ferryt = 2
+$ Cewka_plus = 3
+$ Cewka_minus = 4
+! ----- names for boundaries -----
+$ Granica_zewnetrzna = 10

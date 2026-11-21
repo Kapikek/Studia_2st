@@ -1,0 +1,11 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "2.2.3",
+  "matplotlib": "3.11.2",
+  "ngspice": "42",
+  "data_wykonania": "2026-11-21",
+  "nr_albumu": 53683,
+  "E1_AC_V": 5
+}
