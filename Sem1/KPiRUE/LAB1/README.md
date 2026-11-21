@@ -24,7 +24,7 @@ Instrukcja źródłowa: `KPiRUE_zaj1_EL_N2.pdf`. Zgoda prowadzącego obejmuje za
 
 ## Gotowe materiały z 21 listopada 2026
 
-- `Sprawozdanie_KPiRUE_LAB1.odt` — edytowalne sprawozdanie na bazie szablonu repozytorium.
+- `Sprawozdanie_KPiRUE_LAB1.odt` — edytowalne sprawozdanie z tabelką nagłówkową z `../Szablon sprawozdania.docx`.
 - `Sprawozdanie_KPiRUE_LAB1.pdf` — wersja do czytania i wydruku.
 - `KPiRUE_lab1.ipynb` — wykonany notebook z rzeczywistymi wydrukami i wykresami.
 - `KPiRUE_lab1.py` — pełny eksport kodu obliczeniowego.
@@ -48,7 +48,7 @@ python narzedzia/wykonaj_notebook.py
 
 Można też uruchomić wszystkie komórki notebooka w Jupyter. Netlisty i parametry notebooka muszą być zgodne; porównania przerwą się, jeśli wyniki różnią się istotnie.
 
-Do ponownego złożenia sprawozdania potrzebne są dodatkowo `lxml`, `Pillow`, oryginalny szablon w katalogu głównym oraz LibreOffice do eksportu PDF:
+Do ponownego złożenia sprawozdania potrzebne są dodatkowo `lxml`, `Pillow`, oryginalny szablon w katalogu głównym, tabelka z `../Szablon sprawozdania.docx` oraz LibreOffice do eksportu PDF:
 
 ```bash
 python narzedzia/schematy.py

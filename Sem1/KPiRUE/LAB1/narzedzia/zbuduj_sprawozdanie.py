@@ -149,7 +149,7 @@ p('Zgodność z ngspice potwierdza zarówno potencjały, jak i prądy. Najwięks
 h('7 Obwód RLC i ustawienia AC Sweep')
 p('Parametry: R1 = 470 Ω, R3 = 5368,3 Ω, R5 = 1 kΩ, L3 = 120 mH, L4 = 80 mH, C5 = 2,2 μF. Oba źródła mają fazę 0°.')
 img('schemat_ac.png','Obwód do analizy AC. E1 = 5 V, E2 = 2 V; wartości oznaczają amplitudy zespolone.',maxheight=9.4)
-p('Przyjęto E1 = 5 V zgodnie z kodem na s. 13 instrukcji. Opis na s. 12 podaje 6 V, dlatego rozbieżność rozstrzygnięto na rzecz dostarczonego skryptu. W Pythonie i ngspice użyto identycznych wartości; nie mieszano dwóch wariantów.')
+p('Przyjęto E1 = 5 V i E2 = 2 V zgodnie ze skryptem MATLAB-a na s. 13 instrukcji. Pod schematem na s. 12 występują dwie rozbieżności: oba źródła podpisano jako E1, chociaż schemat rozróżnia E1 i E2, a dla pierwszego źródła podano 6 V zamiast 5 V użytych w skrypcie. W obliczeniach i weryfikacji ngspice zachowano wartości ze skryptu: E1 = 5 V, E2 = 2 V, obie fazy 0°.')
 p('W ngspice ustawiono VE1 1 0 DC 0 AC 5 0, VE2 2 4 DC 0 AC 2 0 oraz ac dec 101 10 10000. Otrzymano 304 częstotliwości, zgodne z logspace w notebooku, w tym dokładnie 10, 100, 1000 i 10000 Hz. Jest to analiza częstotliwościowa stanu ustalonego, a nie analiza czasowa.')
 h('8 Równania i charakterystyki napięć AC')
 p('Dla każdej częstotliwości budowano zespoloną macierz MNA i wykonywano nowy rozkład LU. Kolejność niewiadomych: [V1, V2, V3, V4, V5, IE1, IE2]. Wektor wymuszeń: [0, 0, 0, 0, 0, E1, E2]ᵀ.')
@@ -223,6 +223,8 @@ p('','LabSmall')
 p('Netlisty: symulacje/4_1_4_2_dc.cir, 4_3_mna.cir i 4_4_ac.cir. W tym samym katalogu zapisano logi oraz surowe wyniki. Skrypt narzedzia/uruchom_spice.py wykonuje analizy, a narzedzia/porownanie.py zestawia eksporty. Rysunki przedstawiają topologię tych netlist; nie są zrzutami interfejsu symulatora.','LabSmall')
 sub('Materiały źródłowe')
 p('[1] Katedra Elektrotechniki Teoretycznej i Informatyki Stosowanej, KPiRUE_zaj1_EL_N2.pdf, ćwiczenie 1, zadania 4.1–4.4 oraz wymagania sprawozdania na s. 16.\n[2] SciPy, dokumentacja scipy.linalg.lu oraz lu_factor i lu_solve, docs.scipy.org/doc/scipy/reference/linalg.html, dostęp 21.11.2026.\n[3] Ngspice, Control language tutorial, ngspice.sourceforge.io/ngspice-control-language-tutorial.html, dostęp 21.11.2026.\n[4] K. Wróbel, notebook i pliki obliczeniowe laboratorium 1 dla numeru albumu 53683, opracowanie z 21.11.2026.','LabSmall')
+from naglowek_sprawozdania import wstaw_naglowek
+wstaw_naglowek(files, r, BASE.parent / 'Szablon sprawozdania.docx')
 files['content.xml']=E.tostring(r,xml_declaration=True,encoding='UTF-8')
 files['mimetype']=b'application/vnd.oasis.opendocument.text'
 for e in manifest:
