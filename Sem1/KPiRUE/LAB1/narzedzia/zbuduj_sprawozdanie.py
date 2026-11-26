@@ -90,7 +90,7 @@ h('1 Cel i sposób wykonania ćwiczenia')
 p('W ćwiczeniu porównano metody rozwiązywania równań obwodowych, wykonano analizy DC Sweep i AC Sweep oraz obliczono rozpływ prądów. Obliczenia w Pythonie sprawdzono niezależnie w ngspice. Dla wszystkich czterech zadań uzyskano zgodność na poziomie dokładności numerycznej.')
 p('Wykorzystano numer albumu 53683, dlatego rezystancja zależna od numeru wynosi 5368,3 Ω. W zadaniach DC jest to R2, a w zadaniu AC R3. Modele elementów są idealne; wyniki są obliczeniami i symulacjami, a nie pomiarami fizycznego układu.')
 sub('Środowisko i zakres analiz')
-p('Część obliczeniową wykonano w notebooku Jupyter z bibliotekami NumPy, SciPy, pandas i Matplotlib. Skrypty MATLAB-a z instrukcji przeniesiono do Pythona, zachowując LU, jawne iteracje Jacobiego i Gaussa–Seidla oraz parametry analiz.')
+p('Część obliczeniową wykonano w Pythonie w notebooku KPiRUE_lab1.ipynb, stanowiącym osobny załącznik z kodem. Zachowano LU, jawne iteracje Jacobiego i Gaussa–Seidla oraz parametry analiz ze skryptu MATLAB-a.')
 p('Weryfikację wykonano wsadowo w ngspice 42, bez sesji graficznej Qucs-S. Schematy w sprawozdaniu odpowiadają wykonanym netlistom. W netlistach dodano idealne źródła 0 V jako sondy prądu; nie zmieniają one zależności elektrycznych obwodu. Zapisano pełne dane i logi. Nie wykonywano analiz w OrCAD/PSpice wskazanym w instrukcji.')
 table('Zakres wykonanych analiz',['Zadanie','Wymuszenie lub zakres','Sposób obliczeń'],[['4.1','DC, Iźr = 1 mA','LU, Jacobi, Gauss–Seidel'],['4.2','0–20 mA, krok 0,5 mA','Jeden rozkład LU, 41 punktów'],['4.3','DC, źródła niezależne i sterowane','MNA 5 × 5, LU'],['4.4','10 Hz–10 kHz, 304 punkty','Zespolone MNA 7 × 7, LU']],[1.8,6.8,7.2])
 sub('Najważniejsze zależności')
@@ -114,7 +114,6 @@ p('r = ||G V − I||∞ / ||I||∞ < 10⁻⁹','LabEq')
 table('Liczba iteracji i końcowe względne residuum',['Metoda','Iteracje','Residuum'],[[name,str(v['iteracje']),sci(v['residuum'])] for name,v in iterations.items()],[5.8,3,7])
 img('zbieznosc_zestawienie.png','Przebieg residuum i potencjału V1. Czarna linia na lewym wykresie oznacza tolerancję.',maxheight=7)
 p('Gauss–Seidel uzyskał wymaganą dokładność po 26 iteracjach, a Jacobi po 52. W tej konkretnej macierzy wykorzystanie nowych wartości w bieżącej iteracji zmniejszyło liczbę iteracji o połowę. Nie jest to bezpośredni pomiar czasu wykonania.')
-p('W Jacobim widoczne są naprzemienne etapy spadku residuum. Macierz iteracji ma promień spektralny około 0,66338. Dla Gaussa–Seidla wynosi on około 0,44007. Obie wartości są mniejsze od 1, co potwierdza zbieżność dla tego układu.')
 p('Pierwszy wiersz G nie jest ściśle dominujący diagonalnie. Nie przeszkodziło to zbieżności: ścisła dominacja wszystkich wierszy jest warunkiem wystarczającym, ale nie koniecznym. Końcowe residuum opisuje spełnienie równań, a nie jest bezpośrednią miarą błędu każdego potencjału.')
 h('4 Analiza DC Sweep')
 p('Zmieniano wyłącznie Iźr od 0 do 20 mA co 0,5 mA. Macierz G pozostała stała, dlatego wykonano jeden rozkład LU i 41 par podstawień. W ngspice zastosowano polecenie dc Iin 0 0.02 0.0005.')
@@ -180,49 +179,6 @@ sub('Zgodność i ograniczenia')
 table('Największe różnice w pełnych zbiorach wyników',['Porównanie','Największa różnica'],[['DC, punkt pracy',sci(summary['DC_op_max_V'])+' V'],['DC Sweep',sci(summary['DC_sweep_max_V'])+' V'],['MNA DC, prądy',sci(summary['MNA_max_A'])+' A'],['AC, potencjały zespolone',sci(summary['AC_max_V'])+' V'],['AC, prądy zespolone',sci(summary['AC_max_A'])+' A']],[8.8,7])
 p('Tak małe różnice wynikają z arytmetyki zmiennoprzecinkowej i sposobu rozwiązania równań. Nie są oszacowaniem dokładności rzeczywistego obwodu. Nie uwzględniano tolerancji rezystorów, strat cewek ani parametrów pasożytniczych.')
 p('LU, Jacobi i Gauss–Seidel dały zgodne potencjały. Gauss–Seidel potrzebował dwukrotnie mniej iteracji. W DC Sweep można ponownie użyć rozkładu LU, ale w AC macierz zależy od częstotliwości i wymaga ponownej faktoryzacji. MNA umożliwiła bezpośrednie uwzględnienie źródeł niezależnych i sterowanego. Zgodność bilansów Kirchhoffa oraz wyników ngspice potwierdza poprawność zbudowanych modeli.')
-h('12 Kod i materiały do odtworzenia obliczeń')
-p('Pełny kod znajduje się w KPiRUE_lab1.ipynb oraz w eksporcie KPiRUE_lab1.py. Poniżej zamieszczono fragmenty istotne dla realizacji poleceń: powtórne użycie LU, model źródła sterowanego i obliczenia prądów zespolonych. Jawne algorytmy iteracyjne są w funkcji iterative notebooka.')
-code='''# DC Sweep: rozkład tylko raz
-factor_dc = lu_factor(G)
-for i, current in enumerate(I_sweep):
-    rhs = b_dc.copy()
-    rhs[0] = current
-    V_sweep[:, i] = lu_solve(factor_dc, rhs)
-
-# MNA DC: dodatkowe prądy źródeł napięciowych
-A_mna = np.array([
-    [g1, -g1, 0, -1, 0],
-    [-g1, g1+g2+g3, -g3, 1, 0],
-    [0, -g3, g3+g4, 0, 1],
-    [-1, 1, 0, 0, 0],
-    [0, gain, 1-gain, 0, 0]])
-x_mna, _, _, _ = explicit_lu(A_mna, b_mna)
-v1, v2, v3, iv, ie = x_mna
-I_res = [(v1-v2)/R1, v2/R2, (v2-v3)/R3, v3/R4]
-
-# AC: nowa macierz i rozkład dla każdej częstotliwości
-for i, freq in enumerate(f):
-    A_ac = ac_matrix(freq)
-    X_ac[:, i] = lu_solve(lu_factor(A_ac), b_ac)
-
-# AC: prądy gałęzi dla wektora omega = 2*pi*f
-IR1 = (v1_ac-v2_ac)/R1_ac
-IL3 = (v2_ac-v3_ac)/(1j*omega*L3)
-IR3 = (v3_ac-v5_ac)/R3_ac
-IL4 = (v4_ac-v5_ac)/(1j*omega*L4)
-IC5 = 1j*omega*C5*v4_ac
-IR5 = v5_ac/R5_ac'''
-for line in code.splitlines():
- ep=p('','LabCode')
- # ODF collapses ordinary leading spaces; use text:s for indentation.
- n=len(line)-len(line.lstrip())
- if n:
-  sp=E.SubElement(ep,q('t','s'),{q('t','c'):str(n)});sp.tail=line[n:]
- else:ep.text=line
-p('','LabSmall')
-p('Netlisty: symulacje/4_1_4_2_dc.cir, 4_3_mna.cir i 4_4_ac.cir. W tym samym katalogu zapisano logi oraz surowe wyniki. Skrypt narzedzia/uruchom_spice.py wykonuje analizy, a narzedzia/porownanie.py zestawia eksporty. Rysunki przedstawiają topologię tych netlist; nie są zrzutami interfejsu symulatora.','LabSmall')
-sub('Materiały źródłowe')
-p('[1] Katedra Elektrotechniki Teoretycznej i Informatyki Stosowanej, KPiRUE_zaj1_EL_N2.pdf, ćwiczenie 1, zadania 4.1–4.4 oraz wymagania sprawozdania na s. 16.\n[2] SciPy, dokumentacja scipy.linalg.lu oraz lu_factor i lu_solve, docs.scipy.org/doc/scipy/reference/linalg.html, dostęp 21.11.2026.\n[3] Ngspice, Control language tutorial, ngspice.sourceforge.io/ngspice-control-language-tutorial.html, dostęp 21.11.2026.\n[4] K. Wróbel, notebook i pliki obliczeniowe laboratorium 1 dla numeru albumu 53683, opracowanie z 21.11.2026.','LabSmall')
 from naglowek_sprawozdania import wstaw_naglowek
 wstaw_naglowek(files, r, BASE.parent / 'Szablon sprawozdania.docx')
 files['content.xml']=E.tostring(r,xml_declaration=True,encoding='UTF-8')
