@@ -1,0 +1,21 @@
+LAB3 3.2.1 - obwod RLC z dwoma lacznikami
+V1 wej 0 PWL(0 0 50u 1 5m 1)
+V2 ster1 0 PWL(0 0 99.5u 0 100.5u 1)
+V3 ster2 0 PWL(0 1 999.5u 1 1000.5u 0)
+S1 wej p1 ster1 0 CZASOWY
+S2 p1 p2 ster2 0 CZASOWY
+R1 p2 uc 10
+C1 uc 0 1u
+R2 uc rl 2.5
+L1 rl 0 1m
+.model CZASOWY SW(Ron=1m Roff=10Meg Vt=0.5 Vh=0)
+.tran 0.1u 5m 0 0.1u
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=16
+run
+wrdata 3_2_1_rlc.dat v(uc) i(l1) v(wej)
+quit
+.endc
+.end
