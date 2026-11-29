@@ -12,3 +12,4 @@ Porównaj wygenerowane wykresy z wynikami MATLAB-a, gdy są dostępne. Jeśli do
 
 - Obliczenia i wykresy przygotowuj w notebooku Jupyter. Do symulacji obwodów używaj ngspice, również gdy instrukcja pokazuje OrCAD/PSpice lub LTspice. Zachowaj wymagane parametry analizy i zaznacz w sprawozdaniu użyte środowisko.
 - Sprawozdania oddawaj jako edytowalny ODT i PDF. Zachowaj stronę tytułową i układ wcześniejszych sprawozdań KPiRUE. Opis ogranicz do zakresu zadań, wyników i krótkich wniosków.
+- Gdy użytkownik prosi o samą realizację ćwiczenia, wykonaj polecenia z instrukcji i przygotuj wyniki do weryfikacji na zajęciach. Z opracowaniem sprawozdania zaczekaj na osobną prośbę.
